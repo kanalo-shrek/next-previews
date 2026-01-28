@@ -12,8 +12,8 @@ export function PreviewPage() {
   const router = useRouter()
   const pathname = usePathname()
 
-  // Extract the component path from URL: /previews/components/ui/button -> components/ui/button
-  const pathFromUrl = pathname.replace(/^\/previews\/?/, "") || null
+  // Extract the component path from URL: /p/components/ui/button -> components/ui/button
+  const pathFromUrl = pathname.replace(/^\/p\/?/, "") || null
 
   const [selectedPath, setSelectedPath] = useState<string | null>(pathFromUrl)
 
@@ -27,7 +27,7 @@ export function PreviewPage() {
 
   const handleSelect = (path: string) => {
     setSelectedPath(path)
-    router.push(`/previews/${path}`)
+    router.push(`/p/${path}`)
   }
 
   return (

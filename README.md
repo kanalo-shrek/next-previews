@@ -4,7 +4,7 @@ SwiftUI-style component previews for Next.js. A proof of concept.
 
 ## What is this?
 
-This repo demonstrates a component preview system inspired by SwiftUI's `#Preview` macro. Add `export const previews` to any component file and it automatically appears in the preview UI at `/previews`.
+This repo demonstrates a component preview system inspired by SwiftUI's `#Preview` macro. Add `export const previews` to any component file and it automatically appears in the preview UI at `/p`.
 
 ```tsx
 import { preview } from "@/lib/next-previews"
@@ -36,15 +36,23 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000/previews](http://localhost:3000/previews) to see the preview UI.
+Open [http://localhost:3000/p](http://localhost:3000/p) to see the preview UI.
 
 ## How It Works
 
 1. `withPreviews()` wraps your Next.js config in `next.config.ts`
-2. On dev server start, the plugin scans `components/`, `lib/`, `app/` for files with `export const previews`
-3. It generates `lib/next-previews/.generated/registry.ts` with dynamic imports
-4. The `/previews` route renders the preview UI using this registry
-5. File watcher regenerates the registry when files change
+2. On dev server start, the plugin:
+   - Scans `components/`, `lib/`, `app/` for files with `export const previews`
+   - Generates `lib/next-previews/.generated/registry.ts` with imports
+   - Generates `app/(previews)/p/` route (gitignored)
+3. The `/p` route renders the preview UI using the registry
+4. File watcher regenerates the registry when files change
+
+## Production
+
+The `app/(previews)/` folder is gitignored and only generated locally during `npm run dev`. In production builds (CI/CD), the folder doesn't exist, so:
+- No `/p` route is built
+- Unused `export const previews` get tree-shaken by the bundler
 
 ## API
 
@@ -69,24 +77,23 @@ export const previews = [
 ```
 lib/next-previews/
 ├── index.ts              # Core API (preview function, types)
-├── plugin.js             # Next.js plugin with file scanning
+├── plugin.js             # Next.js plugin with file scanning + route generation
 ├── ui/
 │   ├── preview-page.tsx  # Main preview page component
 │   ├── preview-sidebar.tsx
 │   └── preview-viewport.tsx
-└── .generated/
-    └── registry.ts       # Auto-generated (gitignored)
+└── .generated/           # Auto-generated (gitignored)
+    └── registry.ts
 
-app/previews/
-└── [[...path]]/
-    └── page.tsx          # Preview route
+app/(previews)/           # Auto-generated (gitignored)
+└── p/[[...path]]/
+    └── page.tsx
 ```
 
 ## Status
 
-This is a proof of concept exploring the idea. Not production-ready. Areas for future work:
+This is a proof of concept. Areas for future work:
 
-- Production stripping (currently previews are included in prod builds)
 - Async/server component previews
 - Mock providers for context-dependent components
 - Keyboard navigation

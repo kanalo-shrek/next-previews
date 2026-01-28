@@ -94,7 +94,7 @@ export function LandingPage({ mode = "dev" }: LandingPageProps) {
                 </code>{" "}
                 to any component. See it at{" "}
                 <code className="px-1.5 py-0.5 rounded bg-zinc-800 font-mono text-sm text-emerald-400">
-                  /previews
+                  /p
                 </code>
               </>
             ) : (
@@ -108,7 +108,7 @@ export function LandingPage({ mode = "dev" }: LandingPageProps) {
               size="lg"
               className={isDev ? "bg-emerald-600 hover:bg-emerald-700" : ""}
             >
-              <Link href="/previews">
+              <Link href="/p">
                 {isDev ? "Open Preview UI →" : "Try It Now"}
               </Link>
             </Button>
@@ -197,7 +197,7 @@ export function LandingPage({ mode = "dev" }: LandingPageProps) {
               }
             </p>
             <Button asChild className={isDev ? "bg-emerald-600 hover:bg-emerald-700" : ""}>
-              <Link href="/previews">
+              <Link href="/p">
                 {isDev ? "View Page Previews" : "Open Preview UI"}
               </Link>
             </Button>

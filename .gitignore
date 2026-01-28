@@ -20,6 +20,7 @@
 # next-previews (auto-generated)
 /.next-previews/
 /lib/next-previews/.generated/
+/app/(previews)/
 
 # production
 /build

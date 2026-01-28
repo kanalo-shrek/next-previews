@@ -1,12 +1,12 @@
 ---
 name: next-previews
-description: SwiftUI-style component previews for Next.js - add `export const previews` to see components in isolation at /previews
+description: SwiftUI-style component previews for Next.js - add `export const previews` to see components in isolation at /p
 user-invocable: false
 ---
 
 # next-previews
 
-Component preview system for Next.js. Add `export const previews` to any component file and it automatically appears in the preview UI at `/previews`.
+Component preview system for Next.js. Add `export const previews` to any component file and it automatically appears in the preview UI at `/p`.
 
 ## Quick Reference
 
